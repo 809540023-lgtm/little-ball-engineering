@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小球球工程有限公司 | Little Ball Engineering</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700;900&family=Bebas+Neue&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --dark: #1A1A1A;
+    --dark2: #242424;
+    --dark3: #2E2E2E;
+    --steel: #4A4A4A;
+    --light: #F5F0E8;
+    --cream: #EDE8DC;
+    --text-light: #B0A898;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Noto Sans TC', sans-serif;
+    background: var(--dark);
+    color: var(--light);
+    overflow-x: hidden;
+  }
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    background: rgba(20,20,20,0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(201,168,76,0.3);
+    padding: 0 40px;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: 3px;
+    color: var(--gold);
+  }
+  .nav-logo span { color: var(--light); font-size: 0.8rem; display: block; letter-spacing: 2px; font-family: 'Noto Sans TC', sans-serif; font-weight: 300; }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    color: var(--text-light); text-decoration: none;
+    font-size: 0.85rem; letter-spacing: 1px;
+    transition: color 0.3s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: -4px; left: 0;
+    width: 0; height: 1px; background: var(--gold);
+    transition: width 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-links a:hover::after { width: 100%; }
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    overflow: hidden;
+    background: var(--dark);
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      repeating-linear-gradient(0deg, transparent, transparent 40px, rgba(201,168,76,0.03) 40px, rgba(201,168,76,0.03) 41px),
+      repeating-linear-gradient(90deg, transparent, transparent 40px, rgba(201,168,76,0.03) 40px, rgba(201,168,76,0.03) 41px);
+  }
+  .hero-glow {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(201,168,76,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-content {
+    position: relative; z-index: 2;
+    text-align: center;
+    padding: 0 20px;
+    animation: fadeUp 1s ease both;
+  }
+  .hero-badge {
+    display: inline-block;
+    border: 1px solid var(--gold);
+    padding: 6px 20px;
+    font-size: 0.75rem;
+    letter-spacing: 4px;
+    color: var(--gold);
+    margin-bottom: 32px;
+    text-transform: uppercase;
+  }
+  .hero-mascot {
+    width: 140px; height: 140px;
+    background: var(--dark2);
+    border: 3px solid var(--gold);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 32px;
+    font-size: 72px;
+    box-shadow: 0 0 40px rgba(201,168,76,0.2), inset 0 0 20px rgba(0,0,0,0.5);
+    position: relative;
+    animation: float 3s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  .hero-title {
+    font-family: 'Noto Serif TC', serif;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 900;
+    color: var(--light);
+    line-height: 1.1;
+    margin-bottom: 12px;
+  }
+  .hero-title .gold { color: var(--gold); }
+  .hero-en {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(1rem, 2.5vw, 1.6rem);
+    letter-spacing: 6px;
+    color: var(--text-light);
+    margin-bottom: 32px;
+  }
+  .hero-tagline {
+    font-size: 1rem;
+    color: var(--text-light);
+    line-height: 1.8;
+    max-width: 480px;
+    margin: 0 auto 48px;
+  }
+  .hero-cta {
+    display: inline-flex; align-items: center; gap: 12px;
+    background: var(--gold);
+    color: var(--dark);
+    padding: 14px 36px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    text-decoration: none;
+    transition: all 0.3s;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+  }
+  .hero-cta:hover {
+    background: var(--gold-light);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(201,168,76,0.3);
+  }
+  /* ── SECTION BASE ── */
+  section { padding: 100px 0; }
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 40px; }
+  .section-label {
+    font-size: 0.7rem;
+    letter-spacing: 5px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .section-title {
+    font-family: 'Noto Serif TC', serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 900;
+    color: var(--light);
+    margin-bottom: 20px;
+    line-height: 1.2;
+  }
+  .section-line {
+    width: 48px; height: 3px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+    margin-bottom: 48px;
+  }
+  /* ── ABOUT ── */
+  #about { background: var(--dark2); }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px;
+    align-items: center;
+  }
+  .about-text p {
+    color: var(--text-light);
+    line-height: 2;
+    font-size: 0.95rem;
+    margin-bottom: 16px;
+  }
+  .about-stats {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 2px;
+    margin-top: 48px;
+  }
+  .stat-box {
+    background: var(--dark3);
+    padding: 28px;
+    border: 1px solid rgba(201,168,76,0.15);
+    transition: border-color 0.3s;
+  }
+  .stat-box:hover { border-color: var(--gold); }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3rem;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .stat-label { font-size: 0.8rem; color: var(--text-light); margin-top: 4px; }
+  .about-visual {
+    position: relative;
+  }
+  .about-card {
+    background: var(--dark3);
+    border: 1px solid rgba(201,168,76,0.2);
+    padding: 48px;
+    text-align: center;
+    position: relative;
+  }
+  .about-card::before {
+    content: '';
+    position: absolute; top: -1px; left: 40px; right: 40px; height: 3px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+  .about-mascot-big { font-size: 96px; margin-bottom: 20px; display: block; }
+  .about-card-name {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 1.4rem; font-weight: 900;
+    color: var(--gold); margin-bottom: 8px;
+  }
+  .about-card-role { font-size: 0.8rem; color: var(--text-light); letter-spacing: 2px; }
+  /* ── SERVICES ── */
+  #services { background: var(--dark); }
+  .services-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 2px;
+  }
+  .service-card {
+    background: var(--dark2);
+    padding: 40px 28px;
+    border: 1px solid transparent;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    transform: scaleX(0);
+    transition: transform 0.3s;
+  }
+  .service-card:hover { border-color: rgba(201,168,76,0.3); transform: translateY(-4px); }
+  .service-card:hover::before { transform: scaleX(1); }
+  .service-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3rem;
+    color: rgba(201,168,76,0.15);
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+  .service-icon { font-size: 2rem; margin-bottom: 16px; display: block; }
+  .service-name {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 1.2rem; font-weight: 700;
+    color: var(--light);
+    margin-bottom: 12px;
+  }
+  .service-desc { font-size: 0.82rem; color: var(--text-light); line-height: 1.8; }
+  /* ── TEAM ── */
+  #team { background: var(--dark2); }
+  .team-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+  }
+  .team-card {
+    background: var(--dark3);
+    border: 1px solid rgba(201,168,76,0.1);
+    padding: 40px 28px;
+    text-align: center;
+    transition: all 0.3s;
+  }
+  .team-card:hover {
+    border-color: var(--gold);
+    box-shadow: 0 8px 32px rgba(201,168,76,0.1);
+    transform: translateY(-4px);
+  }
+  .team-avatar {
+    width: 80px; height: 80px;
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+    margin: 0 auto 20px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2.2rem;
+    background: var(--dark2);
+  }
+  .team-name {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 1.2rem; font-weight: 700;
+    color: var(--light); margin-bottom: 6px;
+  }
+  .team-role { font-size: 0.78rem; color: var(--gold); letter-spacing: 2px; margin-bottom: 16px; }
+  .team-bio { font-size: 0.82rem; color: var(--text-light); line-height: 1.8; }
+  /* ── TESTIMONIALS ── */
+  #testimonials { background: var(--dark); }
+  .testimonials-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+  }
+  .testimonial-card {
+    background: var(--dark2);
+    border: 1px solid rgba(201,168,76,0.1);
+    padding: 36px;
+    position: relative;
+    transition: border-color 0.3s;
+  }
+  .testimonial-card:hover { border-color: rgba(201,168,76,0.4); }
+  .quote-mark {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 5rem;
+    color: rgba(201,168,76,0.2);
+    line-height: 0.8;
+    margin-bottom: 16px;
+  }
+  .testimonial-text {
+    font-size: 0.9rem; color: var(--text-light);
+    line-height: 2; margin-bottom: 24px;
+    font-style: italic;
+  }
+  .testimonial-author { display: flex; align-items: center; gap: 12px; }
+  .author-avatar {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: var(--dark3);
+    border: 1px solid var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+  }
+  .author-info { flex: 1; }
+  .author-name {
+    font-size: 0.9rem; color: var(--light);
+    font-weight: 700; margin-bottom: 2px;
+  }
+  .author-meta { font-size: 0.72rem; color: var(--text-light); letter-spacing: 1px; }
+  .testimonial-stars { color: var(--gold); margin-bottom: 8px; font-size: 0.85rem; letter-spacing: 2px; }
+
+  /* ── PROCESS ── */
+  #process { background: var(--dark2); }
+  .process-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 24px;
+    position: relative;
+  }
+  .process-step {
+    background: var(--dark3);
+    padding: 32px 24px;
+    text-align: center;
+    border: 1px solid rgba(201,168,76,0.1);
+    position: relative;
+    transition: all 0.3s;
+  }
+  .process-step:hover { border-color: var(--gold); transform: translateY(-4px); }
+  .process-step-num {
+    width: 48px; height: 48px;
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+    margin: 0 auto 20px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem;
+    color: var(--gold);
+    background: var(--dark2);
+  }
+  .process-step h4 {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 1.05rem; font-weight: 700;
+    color: var(--light); margin-bottom: 10px;
+  }
+  .process-step p {
+    font-size: 0.78rem; color: var(--text-light); line-height: 1.7;
+  }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--dark); }
+  .contact-grid {
+    display: grid; grid-template-columns: 1fr 1.1fr; gap: 60px;
+    align-items: start;
+  }
+  .contact-info-block {
+    display: flex; gap: 20px; padding: 22px 0;
+    border-bottom: 1px solid rgba(201,168,76,0.1);
+  }
+  .contact-info-block:first-of-type { padding-top: 0; }
+  .contact-info-block:last-of-type { border-bottom: none; }
+  .contact-icon {
+    width: 48px; height: 48px;
+    background: var(--dark2); border: 1px solid var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+  }
+  .contact-label {
+    font-size: 0.7rem; letter-spacing: 3px;
+    color: var(--gold); text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .contact-value {
+    font-size: 0.95rem; color: var(--light); line-height: 1.6;
+    text-decoration: none; display: block;
+    transition: color 0.3s;
+  }
+  a.contact-value:hover { color: var(--gold); }
+  .contact-sub { font-size: 0.78rem; color: var(--text-light); margin-top: 4px; }
+
+  .contact-form {
+    background: var(--dark2);
+    padding: 40px;
+    border: 1px solid rgba(201,168,76,0.2);
+  }
+  .contact-form h3 {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 1.3rem; font-weight: 700;
+    color: var(--light); margin-bottom: 8px;
+  }
+  .contact-form > p {
+    font-size: 0.82rem; color: var(--text-light);
+    margin-bottom: 28px; line-height: 1.7;
+  }
+  .form-row {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+  }
+  .form-group { margin-bottom: 18px; }
+  .form-group label {
+    display: block;
+    font-size: 0.72rem; letter-spacing: 2px;
+    color: var(--gold); margin-bottom: 8px;
+    text-transform: uppercase;
+  }
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    width: 100%;
+    background: var(--dark3);
+    border: 1px solid rgba(201,168,76,0.2);
+    color: var(--light);
+    padding: 12px 14px;
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 0.9rem;
+    transition: border-color 0.3s;
+  }
+  .form-group input:focus,
+  .form-group textarea:focus,
+  .form-group select:focus {
+    outline: none;
+    border-color: var(--gold);
+  }
+  .form-group textarea { resize: vertical; min-height: 120px; }
+  .form-submit {
+    background: var(--gold);
+    color: var(--dark);
+    border: none;
+    padding: 14px 36px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: all 0.3s;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+    font-family: 'Noto Sans TC', sans-serif;
+  }
+  .form-submit:hover {
+    background: var(--gold-light);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(201,168,76,0.25);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #0F0F0F;
+    padding: 60px 0 24px;
+    border-top: 1px solid rgba(201,168,76,0.2);
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 48px;
+    margin-bottom: 48px;
+  }
+  .footer-brand h4 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem; letter-spacing: 3px;
+    color: var(--gold); margin-bottom: 12px;
+  }
+  .footer-brand .footer-zh {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 1rem; color: var(--light);
+    margin-bottom: 16px; font-weight: 700;
+  }
+  .footer-brand p {
+    font-size: 0.85rem; color: var(--text-light);
+    line-height: 1.8; max-width: 320px;
+  }
+  .footer-col h5 {
+    font-size: 0.78rem; letter-spacing: 3px;
+    color: var(--light); margin-bottom: 20px; text-transform: uppercase;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 10px; }
+  .footer-col ul a {
+    color: var(--text-light); text-decoration: none;
+    font-size: 0.85rem; transition: color 0.3s;
+  }
+  .footer-col ul a:hover { color: var(--gold); }
+  .footer-bottom {
+    border-top: 1px solid rgba(201,168,76,0.1);
+    padding-top: 24px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.74rem; color: var(--text-light); letter-spacing: 1px;
+  }
+  .footer-bottom a { color: var(--gold); text-decoration: none; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .reveal {
+    opacity: 0; transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+    .container { padding: 0 24px; }
+    .about-grid { grid-template-columns: 1fr; gap: 48px; }
+    .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+    section { padding: 80px 0; }
+  }
+  @media (max-width: 560px) {
+    .hero-mascot { width: 110px; height: 110px; font-size: 56px; }
+    .about-stats { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+    .form-row { grid-template-columns: 1fr; }
+    .contact-form { padding: 28px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ────────── NAV ────────── -->
+<nav>
+  <div class="nav-logo">
+    LITTLE BALL
+    <span>小球球工程</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#about">關於我們</a></li>
+    <li><a href="#services">服務項目</a></li>
+    <li><a href="#team">專業團隊</a></li>
+    <li><a href="#testimonials">客戶評價</a></li>
+    <li><a href="#process">服務流程</a></li>
+    <li><a href="#contact">聯絡我們</a></li>
+  </ul>
+</nav>
+
+<!-- ────────── HERO ────────── -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <div class="hero-badge">EST. 2008 · TAIWAN</div>
+    <div class="hero-mascot">🐻</div>
+    <h1 class="hero-title">把家交給<span class="gold">小球</span><br>每一吋都安心</h1>
+    <div class="hero-en">LITTLE BALL ENGINEERING</div>
+    <p class="hero-tagline">
+      十七年專業工程經驗，從室內裝修、水電整合到老屋翻新，<br>
+      用職人態度，打造你理想中的每一個空間。
+    </p>
+    <a href="#contact" class="hero-cta">免費現場估價 →</a>
+  </div>
+</section>
+
+<!-- ────────── ABOUT ────────── -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid reveal">
+      <div class="about-text">
+        <div class="section-label">ABOUT US · 關於小球</div>
+        <h2 class="section-title">小工程也要<br>大師級的細節</h2>
+        <div class="section-line"></div>
+        <p>
+          小球球工程有限公司成立於 2008 年，從新北板橋一間 12 坪的小工作室起家，
+          我們相信「沒有小工程，只有要不要做好的工程」。
+        </p>
+        <p>
+          十七年來，我們完成了超過 1,200 戶住家、商空與辦公室的工程案件，
+          從丈量、設計、施工到驗收，全程由自家團隊負責，不轉包、不打折，
+          只交付我們自己會住、會用的品質。
+        </p>
+        <div class="about-stats">
+          <div class="stat-box">
+            <div class="stat-num">17</div>
+            <div class="stat-label">YEARS · 服務年資</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">1.2K+</div>
+            <div class="stat-label">CASES · 完工案件</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">98%</div>
+            <div class="stat-label">SATISFACTION · 客戶回頭率</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">5</div>
+            <div class="stat-label">YEARS WARRANTY · 工程保固</div>
+          </div>
+        </div>
+      </div>
+      <div class="about-visual">
+        <div class="about-card">
+          <span class="about-mascot-big">🐻</span>
+          <div class="about-card-name">小球</div>
+          <div class="about-card-role">MASCOT · 品牌吉祥物</div>
+          <p style="margin-top: 24px; font-size: 0.85rem; color: var(--text-light); line-height: 2;">
+            「圓圓的、穩穩的、<br>該扛的事一肩扛起來。」
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ────────── SERVICES ────────── -->
+<section id="services">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">OUR SERVICES · 服務項目</div>
+      <h2 class="section-title">從一面牆，到一整個家</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="services-grid reveal">
+      <div class="service-card">
+        <div class="service-num">01</div>
+        <span class="service-icon">🏠</span>
+        <h3 class="service-name">室內裝修</h3>
+        <p class="service-desc">客變、新成屋、中古屋全室規劃，3D 圖溝通到實作落地，預算透明可控。</p>
+      </div>
+      <div class="service-card">
+        <div class="service-num">02</div>
+        <span class="service-icon">⚡</span>
+        <h3 class="service-name">水電工程</h3>
+        <p class="service-desc">老屋全室換管、總開關升級、迴路重整，每一條線都符合 CNS 國家標準。</p>
+      </div>
+      <div class="service-card">
+        <div class="service-num">03</div>
+        <span class="service-icon">💧</span>
+        <h3 class="service-name">防水抓漏</h3>
+        <p class="service-desc">熱顯像 + 灌水測試精準定位漏水源，PU 高壓灌注、屋頂防水五年保固。</p>
+      </div>
+      <div class="service-card">
+        <div class="service-num">04</div>
+        <span class="service-icon">🎨</span>
+        <h3 class="service-name">油漆粉刷</h3>
+        <p class="service-desc">使用 Dulux、虹牌、立邦等大廠塗料，平整批土、低 VOC，孕婦小孩都安心。</p>
+      </div>
+      <div class="service-card">
+        <div class="service-num">05</div>
+        <span class="service-icon">🛠️</span>
+        <h3 class="service-name">拆除清運</h3>
+        <p class="service-desc">合法環保署核可清運廠商配合，分類拆除、不擾鄰，廢棄物追蹤可查。</p>
+      </div>
+      <div class="service-card">
+        <div class="service-num">06</div>
+        <span class="service-icon">🔑</span>
+        <h3 class="service-name">老屋翻新</h3>
+        <p class="service-desc">30 年以上老屋全棟整合方案，結構檢視、管線翻新、無障礙改造一次到位。</p>
+      </div>
+      <div class="service-card">
+        <div class="service-num">07</div>
+        <span class="service-icon">🪟</span>
+        <h3 class="service-name">門窗鋁件</h3>
+        <p class="service-desc">氣密窗、隔音窗、防墜窗安裝，提供 YKK、大同、力霸等品牌選擇。</p>
+      </div>
+      <div class="service-card">
+        <div class="service-num">08</div>
+        <span class="service-icon">🏢</span>
+        <h3 class="service-name">商空辦公</h3>
+        <p class="service-desc">餐飲、零售、辦公室裝修，配合營業時間夜間施工，最短工期完成開幕。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ────────── TEAM ────────── -->
+<section id="team">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">OUR TEAM · 專業團隊</div>
+      <h2 class="section-title">能扛能做，也能聊</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="team-grid reveal">
+      <div class="team-card">
+        <div class="team-avatar">👨‍💼</div>
+        <div class="team-name">王小球</div>
+        <div class="team-role">FOUNDER · 創辦人</div>
+        <p class="team-bio">十七年現場經驗，乙級室內裝修技術士，最會把客戶的「我想要那種感覺」翻譯成工班看得懂的圖。</p>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">👷‍♂️</div>
+        <div class="team-name">李大山</div>
+        <div class="team-role">SITE LEAD · 工地主任</div>
+        <p class="team-bio">二十年木作泥作資歷，工地的時間精靈，工期排程比 Google Calendar 還準。</p>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">👩‍🔧</div>
+        <div class="team-name">陳美玲</div>
+        <div class="team-role">DESIGNER · 設計總監</div>
+        <p class="team-bio">義大利米蘭理工碩士，擅長把小坪數變成可呼吸的空間，IG 上常被分享的就是她的作品。</p>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">⚡</div>
+        <div class="team-name">林志強</div>
+        <div class="team-role">ELECTRICIAN · 水電技師</div>
+        <p class="team-bio">甲級電匠執照、室內配線技術士，老屋電路抓漏一抓一個準，自稱「電線界的福爾摩斯」。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ────────── TESTIMONIALS ────────── -->
+<section id="testimonials">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">CLIENT VOICES · 客戶評價</div>
+      <h2 class="section-title">他們說，比廣告更實在</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="testimonials-grid reveal">
+      <div class="testimonial-card">
+        <div class="quote-mark">"</div>
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">
+          中古屋全室翻修，從拆除到入住只花了 45 天。最讓我感動的是工地每天都很乾淨，鄰居完全沒抱怨。設計師細節很神，連插座位置都幫我想到下一隻手機的尺寸。
+        </p>
+        <div class="testimonial-author">
+          <div class="author-avatar">👩</div>
+          <div class="author-info">
+            <div class="author-name">張小姐</div>
+            <div class="author-meta">板橋 28 坪 · 2025/03</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="quote-mark">"</div>
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">
+          找了三家廠商估價，小球不是最便宜，但報價單清清楚楚每一項，沒有「雜項一式」這種陷阱。施工到一半我還加了開放廚房，結算只多了預算內的金額，超佛心。
+        </p>
+        <div class="testimonial-author">
+          <div class="author-avatar">👨</div>
+          <div class="author-info">
+            <div class="author-name">陳先生</div>
+            <div class="author-meta">內湖 35 坪 · 2024/11</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="quote-mark">"</div>
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">
+          樓上漏水抓了三年沒解決，小球用熱顯像儀一個下午就找到，是冷氣排水管接頭老化。連我之前找的師傅都來問他們怎麼判斷的。專業就是專業。
+        </p>
+        <div class="testimonial-author">
+          <div class="author-avatar">🧑</div>
+          <div class="author-info">
+            <div class="author-name">林太太</div>
+            <div class="author-meta">永和老公寓 · 2025/01</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ────────── PROCESS ────────── -->
+<section id="process">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">OUR PROCESS · 服務流程</div>
+      <h2 class="section-title">五步驟，安心交屋</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="process-grid reveal">
+      <div class="process-step">
+        <div class="process-step-num">1</div>
+        <h4>免費諮詢</h4>
+        <p>電話或 LINE 描述需求，我們在 24 小時內回覆並預約現場勘查時間。</p>
+      </div>
+      <div class="process-step">
+        <div class="process-step-num">2</div>
+        <h4>現場丈量</h4>
+        <p>設計師到府實地測量、聽需求、了解預算，免出車馬費，無口袋名單壓力。</p>
+      </div>
+      <div class="process-step">
+        <div class="process-step-num">3</div>
+        <h4>提案報價</h4>
+        <p>七天內提供 3D 平面配置與詳細報價單，每一項建材與工資都列清楚。</p>
+      </div>
+      <div class="process-step">
+        <div class="process-step-num">4</div>
+        <h4>施工進場</h4>
+        <p>簽約後安排開工，每週進度照片回報，重要工序通知你親臨確認。</p>
+      </div>
+      <div class="process-step">
+        <div class="process-step-num">5</div>
+        <h4>驗收保固</h4>
+        <p>完工會同驗收，缺失修繕到滿意為止，提供五年工程保固服務。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ────────── CONTACT ────────── -->
+<section id="contact">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">CONTACT · 聯絡我們</div>
+      <h2 class="section-title">想開工，先喝杯茶聊聊</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="contact-grid reveal">
+      <div class="contact-info">
+        <div class="contact-info-block">
+          <div class="contact-icon">📞</div>
+          <div>
+            <div class="contact-label">PHONE · 電話</div>
+            <a href="tel:+886-2-2960-1234" class="contact-value">02-2960-1234</a>
+            <div class="contact-sub">服務時段：週一至週六 09:00 – 18:00</div>
+          </div>
+        </div>
+        <div class="contact-info-block">
+          <div class="contact-icon">💬</div>
+          <div>
+            <div class="contact-label">LINE · 即時諮詢</div>
+            <a href="#" class="contact-value">@littleball</a>
+            <div class="contact-sub">最快回覆管道，下班後也看得到</div>
+          </div>
+        </div>
+        <div class="contact-info-block">
+          <div class="contact-icon">✉️</div>
+          <div>
+            <div class="contact-label">EMAIL · 信箱</div>
+            <a href="mailto:hello@littleball.com.tw" class="contact-value">hello@littleball.com.tw</a>
+            <div class="contact-sub">適合附件圖片、平面圖討論</div>
+          </div>
+        </div>
+        <div class="contact-info-block">
+          <div class="contact-icon">📍</div>
+          <div>
+            <div class="contact-label">OFFICE · 辦公室</div>
+            <span class="contact-value">新北市板橋區文化路一段 188 號 3F</span>
+            <div class="contact-sub">捷運江子翠站 3 號出口步行 5 分鐘</div>
+          </div>
+        </div>
+      </div>
+      <form class="contact-form" onsubmit="event.preventDefault(); alert('感謝您的訊息！我們會在 24 小時內聯繫您。');">
+        <h3>免費估價諮詢</h3>
+        <p>填寫以下資訊，我們會在 24 小時內主動聯繫您。</p>
+        <div class="form-row">
+          <div class="form-group">
+            <label>姓名 NAME</label>
+            <input type="text" required placeholder="您的稱呼">
+          </div>
+          <div class="form-group">
+            <label>電話 PHONE</label>
+            <input type="tel" required placeholder="0912-345-678">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>需求項目 SERVICE</label>
+          <select required>
+            <option value="">請選擇 ─</option>
+            <option>室內裝修</option>
+            <option>水電工程</option>
+            <option>防水抓漏</option>
+            <option>油漆粉刷</option>
+            <option>老屋翻新</option>
+            <option>商空辦公</option>
+            <option>其他 / 不確定</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>地點 / 坪數 LOCATION</label>
+          <input type="text" placeholder="例：板橋 25 坪老公寓">
+        </div>
+        <div class="form-group">
+          <label>需求說明 MESSAGE</label>
+          <textarea placeholder="例：兩房想打通成一房，預算約 80 萬，希望明年 3 月前完工。"></textarea>
+        </div>
+        <button type="submit" class="form-submit">送出諮詢 SUBMIT</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ────────── FOOTER ────────── -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h4>LITTLE BALL</h4>
+        <div class="footer-zh">小球球工程有限公司 🐻</div>
+        <p>從一個小工作室到全台服務，我們始終相信：把每一個小工程都做到最好，就是對客戶最大的尊重。</p>
+      </div>
+      <div class="footer-col">
+        <h5>服務</h5>
+        <ul>
+          <li><a href="#services">室內裝修</a></li>
+          <li><a href="#services">水電工程</a></li>
+          <li><a href="#services">防水抓漏</a></li>
+          <li><a href="#services">老屋翻新</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>公司</h5>
+        <ul>
+          <li><a href="#about">關於我們</a></li>
+          <li><a href="#team">專業團隊</a></li>
+          <li><a href="#testimonials">客戶評價</a></li>
+          <li><a href="#process">服務流程</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>聯絡</h5>
+        <ul>
+          <li><a href="tel:+886-2-2960-1234">02-2960-1234</a></li>
+          <li><a href="#">LINE @littleball</a></li>
+          <li><a href="mailto:hello@littleball.com.tw">hello@littleball.com.tw</a></li>
+          <li><a href="#contact">免費估價</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2008–2026 小球球工程有限公司 Little Ball Engineering Co., Ltd. 統編 25688833</div>
+      <div>Design with <span style="color:var(--gold);">♥</span> in Taiwan</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // 簡單的滾動顯現效果
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
